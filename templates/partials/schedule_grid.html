@@ -1,0 +1,38 @@
+<div class="bg-gray-900 rounded-xl p-5 border border-gray-800">
+    <h2 class="text-lg font-semibold mb-4">Grade da Semana</h2>
+    {% if slots %}
+    <div class="space-y-1">
+        {% for day_idx in range(5) %}
+        {% set day_slots = [] %}
+        {% for s in slots if s.weekday == day_idx %}
+            {% if day_slots.append(s) %}{% endif %}
+        {% endfor %}
+        {% if day_slots %}
+        <div class="mb-3">
+            <div class="text-sm font-medium text-brand-400 mb-1">{{ weekdays[day_idx] }}</div>
+            {% for s in day_slots %}
+            <div class="flex items-center justify-between bg-gray-800/50 rounded px-3 py-2 mb-1 text-sm">
+                <div>
+                    <span class="font-medium">{{ s.doctor_name }}</span>
+                    <span class="text-gray-400 ml-2">{{ s.start_time }}–{{ s.end_time }}</span>
+                    <span class="ml-2 px-2 py-0.5 rounded text-xs
+                        {% if s.slot_type == 'surgery' %}bg-purple-900/50 text-purple-300
+                        {% elif s.slot_type == 'off' %}bg-gray-700 text-gray-400
+                        {% else %}bg-green-900/50 text-green-300{% endif %}">
+                        {{ s.slot_type }}
+                    </span>
+                </div>
+                <form hx-post="/schedule/slots/delete" hx-target="#schedule-grid" hx-swap="innerHTML">
+                    <input type="hidden" name="slot_id" value="{{ s.id }}">
+                    <button type="submit" class="text-red-500 hover:text-red-400 text-xs">remover</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-gray-500 text-sm">Nenhum horário cadastrado. Adicione slots ao lado.</p>
+    {% endif %}
+</div>

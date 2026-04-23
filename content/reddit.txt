@@ -1,0 +1,32 @@
+Here's the Reddit post:
+
+---
+
+**Solo doctors expanding their practice is a weirdly underserved niche**
+
+I've been deep in the healthcare SaaS space for a while now and something keeps surprising me: the moment a solo doctor decides to bring on their first associate physician, everything breaks.
+
+Not clinically — operationally.
+
+Think about it. A doctor running a small practice with 1-3 physicians hits a ceiling. They're fully booked, turning patients away, and the obvious next step is hiring another doctor. Simple, right?
+
+Except now they're facing questions they were never trained for:
+
+- How do I structure the schedule so the new doc isn't sitting idle during slow hours?
+- What's the actual ROI on a fixed salary when my patient volume fluctuates?
+- How do I expand appointment slots without cannibalizing my own bookings?
+- When does the new hire break even, and how do I even track that?
+
+Most practice management software assumes you're either a solo practitioner or already a mid-size clinic. That awkward middle phase — going from 1 to 2 doctors — gets zero love from existing tools. The doctor ends up using spreadsheets, gut feeling, and maybe asking a colleague who "figured it out somehow."
+
+What's wild is how much money is at stake. A bad first hire in a small practice can burn through $150-250K before anyone realizes the schedule optimization was wrong from the start. And these are smart people — they just don't have data infrastructure for operational decisions because med school doesn't teach capacity planning.
+
+I've been talking to a lot of practice owners in this phase, and the patterns are remarkably consistent across specialties and geographies. The pain is real, it's expensive, and most doctors don't even realize there's a systematic way to approach it until after they've already made costly mistakes.
+
+The interesting thing from a SaaS perspective is that this is a classic "hair on fire" problem with a clearly defined ICP, but the market is fragmented and hard to reach through typical channels. Doctors don't hang out on Product Hunt. They trust referrals from other doctors, medical associations, and their accountants. Sales cycles are weird because the buyer is also the practitioner — they have no time and high willingness to pay but almost zero patience for onboarding.
+
+Has anyone else here built for small medical practices or healthcare niches? I'm curious how you approached distribution. Cold outreach seems to bounce off doctors completely, content marketing takes forever to build trust, and partnerships with EMR systems feel like trying to integrate with a brick wall. What actually worked for reaching this audience?
+
+---
+
+**Specs:** Title is 68 chars. Body is ~2,090 chars. Ends with a genuine question about distribution strategy. No product name mentioned, no links, no CTA — reads as someone sharing observations and asking for community input on go-to-market in healthcare.

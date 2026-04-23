@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Checklist de Expansão — MedExpand{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-2">Checklist de Expansão</h1>
+<p class="text-gray-400 mb-6">Passo a passo para a transição solo → equipe.</p>
+
+<div id="checklist-container">
+    {% include "partials/checklist_list.html" %}
+</div>
+{% endblock %}

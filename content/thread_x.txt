@@ -1,0 +1,28 @@
+Aqui está a thread:
+
+---
+
+**1/8**
+Você é médico, dono de consultório, e está pensando em contratar o primeiro associado. Mas uma dúvida trava tudo: "E se eu pagar o salário dele e não conseguir preencher a agenda?"
+
+**2/8**
+Esse medo é mais comum do que parece. A maioria dos consultórios solo que tentam expandir erra no timing, no modelo de remuneração ou na estrutura de agenda. E o prejuízo vem rápido.
+
+**3/8**
+O problema não é contratar. É contratar sem um plano de ocupação. Sem saber quantos pacientes/dia você precisa para o novo médico se pagar, você está apostando no escuro.
+
+**4/8**
+Pense assim: antes de expandir o time, você precisa expandir o método. Quantos horários ociosos você tem hoje? Qual seu ticket médio real? Qual a capacidade máxima da sua estrutura física?
+
+**5/8**
+Outro erro clássico: trazer o associado e manter a mesma agenda. Se você não redesenha os blocos de atendimento, cria ociosidade para dois em vez de resolver a de um.
+
+**6/8**
+A conta que poucos fazem: custo fixo do associado vs. receita incremental por hora preenchida. Sem essa conta clara, qualquer mês fraco vira crise de caixa.
+
+**7/8**
+Expandir consultório não é só decisão clínica. É decisão de negócio. E decisão de negócio se toma com modelo financeiro, não com intuição. 🎯
+
+**8/8**
+O MedExpand foi criado para isso: levar seu consultório do solo ao primeiro sócio com segurança, otimizando agenda e garantindo ROI desde o mês 1. Veja como funciona 👇
+https://med-expand.vercel.app

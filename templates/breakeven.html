@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Break-even — MedExpand{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">Calculadora de Break-even</h1>
+<p class="text-gray-400 mb-6">Descubra em quantos atendimentos/mês o novo médico se paga.</p>
+
+<div class="grid md:grid-cols-2 gap-6">
+    <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+        <form hx-post="/breakeven/calc" hx-target="#result" hx-swap="innerHTML" class="space-y-4">
+            <div>
+                <label class="block text-sm text-gray-400 mb-1">Salário do novo médico (R$)</label>
+                <input type="number" name="salary" step="0.01" min="0" required
+                    value="{{ profile.new_doctor_salary if profile and profile.new_doctor_salary else '' }}"
+                    class="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-sm focus:border-brand-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-sm text-gray-400 mb-1">Custo fixo adicional (R$)</label>
+                <input type="number" name="fixed_costs" step="0.01" min="0" required
+                    value="{{ profile.fixed_costs if profile and profile.fixed_costs else '' }}"
+                    class="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-sm focus:border-brand-500 focus:outline-none">
+                <p class="text-xs text-gray-600 mt-1">Aluguel extra, insumos, etc.</p>
+            </div>
+            <div>
+                <label class="block text-sm text-gray-400 mb-1">Ticket médio por atendimento (R$)</label>
+                <input type="number" name="avg_ticket" step="0.01" min="0.01" required
+                    value="{{ profile.avg_ticket if profile and profile.avg_ticket else '' }}"
+                    class="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-sm focus:border-brand-500 focus:outline-none">
+            </div>
+            <button type="submit"
+                class="w-full py-2 bg-brand-600 hover:bg-brand-700 rounded text-sm font-medium transition">
+                Calcular Break-even
+                <span class="htmx-indicator ml-2">⏳</span>
+            </button>
+        </form>
+    </div>
+
+    <div id="result">
+        <div class="bg-gray-900 rounded-xl p-6 border border-gray-800 text-gray-500 text-center">
+            Preencha os valores e clique em calcular.
+        </div>
+    </div>
+</div>
+{% endblock %}

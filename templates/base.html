@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MedExpand{% endblock %}</title>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50:'#eef9ff', 100:'#d8f1ff', 200:'#b9e7ff', 400:'#48c5ff', 500:'#1eaeff', 600:'#068ffc', 700:'#0077e8' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .htmx-indicator { display: none; }
+        .htmx-request .htmx-indicator { display: inline-block; }
+    </style>
+</head>
+<body class="h-full bg-gray-950 text-gray-100">
+    {% if session.get('user_id') %}
+    <nav class="bg-gray-900 border-b border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="/dashboard" class="text-lg font-bold text-brand-400">MedExpand</a>
+            <div class="flex items-center gap-4 text-sm">
+                <span class="text-gray-400">{{ session.get('clinic_name','') }}</span>
+                <a href="/dashboard" class="text-gray-300 hover:text-white">Dashboard</a>
+                <a href="/breakeven" class="text-gray-300 hover:text-white">Break-even</a>
+                <a href="/schedule" class="text-gray-300 hover:text-white">Grade</a>
+                <a href="/checklist" class="text-gray-300 hover:text-white">Checklist</a>
+                <a href="/logout" class="text-red-400 hover:text-red-300">Sair</a>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="max-w-6xl mx-auto px-4 pt-4">
+        {% for cat, msg in messages %}
+        <div class="p-3 mb-2 rounded text-sm
+            {% if cat == 'error' %}bg-red-900/50 text-red-300
+            {% elif cat == 'success' %}bg-green-900/50 text-green-300
+            {% else %}bg-blue-900/50 text-blue-300{% endif %}">
+            {{ msg }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="text-center text-gray-600 text-xs py-6">
+        MedExpand &copy; 2026 &mdash; Expanda seu consultório com segurança
+    </footer>
+</body>
+</html>

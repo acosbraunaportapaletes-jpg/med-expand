@@ -1,0 +1,35 @@
+<div class="bg-gray-900 rounded-xl p-6 border border-gray-800 space-y-4">
+    <h3 class="text-lg font-semibold text-white">Resultado</h3>
+
+    <div class="grid grid-cols-2 gap-4 text-sm">
+        <div>
+            <div class="text-gray-400">Salário</div>
+            <div class="text-white font-medium">R$ {{ "%.2f"|format(salary) }}</div>
+        </div>
+        <div>
+            <div class="text-gray-400">Custos fixos</div>
+            <div class="text-white font-medium">R$ {{ "%.2f"|format(fixed_costs) }}</div>
+        </div>
+        <div>
+            <div class="text-gray-400">Custo total/mês</div>
+            <div class="text-red-400 font-medium">R$ {{ "%.2f"|format(total_cost) }}</div>
+        </div>
+        <div>
+            <div class="text-gray-400">Ticket médio</div>
+            <div class="text-white font-medium">R$ {{ "%.2f"|format(avg_ticket) }}</div>
+        </div>
+    </div>
+
+    <div class="border-t border-gray-800 pt-4 text-center">
+        <div class="text-gray-400 text-sm">Break-even mensal</div>
+        <div class="text-4xl font-bold text-brand-400 my-2">{{ "%.0f"|format(breakeven) }}</div>
+        <div class="text-gray-400 text-sm">atendimentos/mês para cobrir o custo</div>
+    </div>
+
+    <div class="bg-gray-800/50 rounded-lg p-3 text-sm text-gray-300">
+        <strong>Ou seja:</strong> o novo médico precisa atender pelo menos
+        <strong class="text-brand-400">{{ "%.0f"|format(breakeven) }} pacientes/mês</strong>
+        (aprox. <strong>{{ "%.0f"|format(breakeven / 22) }}/dia</strong> em 22 dias úteis)
+        para cobrir seu custo total de <strong class="text-red-400">R$ {{ "%.2f"|format(total_cost) }}</strong>.
+    </div>
+</div>

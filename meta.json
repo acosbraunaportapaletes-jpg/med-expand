@@ -1,0 +1,252 @@
+{
+  "slug": "med-expand",
+  "idea": "Dores de crescimento: lidando com problemas de equipe\n\nWe have been a solo medical practice for about 6 years before we decided to hire another doctor.  Prior to hiring another doctor, we only see patients in clinic M-Thursday with Wednesday as a half day, and friday is surgery day so no patients are in clinic. After hiring another doctor, we wanted to expand hours to full M-F from 8:30-4:30. Since we are paying the new doctor a  fixed salary, we want",
+  "source_ref": "lead:1st26ml",
+  "started_at": "2026-04-23T18:31:12.540120+00:00",
+  "finished_at": "2026-04-23T18:36:20.380289+00:00",
+  "research": {
+    "problema": "Consultórios médicos solo que contratam o primeiro médico associado não sabem como expandir horários, otimizar agenda e garantir ROI do salário fixo do novo doutor",
+    "quem_sente": "Médico dono de consultório/clínica pequena (1-3 médicos) em fase de primeira expansão de equipe",
+    "quanto_pagariam_usd_mes": "19-59 (info-produto one-time R$97-297)",
+    "tam_brasil": "medio",
+    "concorrencia": [
+      "SEBRAE cursos gratuitos — genérico, não foca em clínica médica",
+      "Consultores de gestão médica — R$3k-10k/projeto, caro demais para clínica pequena",
+      "iClinic/Doctoralia blog — conteúdo gratuito mas superficial e fragmentado",
+      "Livros de gestão de consultório — genéricos, não focam na transição solo→equipe"
+    ],
+    "diferencial_com_ia": "Templates de escala/agenda com calculadora automática de break-even do novo médico e checklist de expansão passo-a-passo que consultores cobram R$5k+ para entregar",
+    "riscos": [
+      "Nicho muito estreito — só médicos em momento exato de primeira contratação",
+      "Conteúdo gratuito abundante no YouTube/blogs de gestão médica",
+      "Dificuldade de alcançar o público no momento certo da jornada (timing de compra curto)"
+    ],
+    "bayes": {
+      "prior": 0.12,
+      "evidencias_plus": [
+        "Dor financeira concreta — salário fixo do novo médico pressiona rentabilidade, motivação clara para buscar solução",
+        "Médicos têm alto poder aquisitivo e pagam por conveniência/tempo economizado",
+        "Momento de transição solo→equipe é universal e pouco endereçado por conteúdo específico",
+        "Info-produto tem custo zero de produção — threshold de sucesso muito baixo"
+      ],
+      "evidencias_minus": [
+        "A dor descrita é incompleta/vaga — não menciona busca ativa por solução nem frustração com alternativas",
+        "Mercado de info-produto médico-administrativo tem conteúdo gratuito competindo",
+        "Janela de compra é curta — médico só precisa disso 1x na vida, difícil capturar no momento certo"
+      ],
+      "posterior": 0.15,
+      "justificativa_posterior": "Dor real com cliente de alto poder aquisitivo eleva levemente o prior, mas nicho estreito e janela curta de compra limitam o upside"
+    },
+    "mcda": {
+      "mercado": {
+        "score": 5,
+        "nota": "~80k clínicas médicas pequenas no BR, mas só fração está no momento de primeira contratação a cada ano (~5-10k/ano)"
+      },
+      "disposicao_pagar": {
+        "score": 7,
+        "nota": "Médicos pagam bem por soluções que economizam tempo; R$197 por um kit completo é trivial comparado ao salário do novo médico"
+      },
+      "viabilidade_tecnica": {
+        "score": 10,
+        "nota": "Ebook + planilha Excel/Google Sheets + checklist PDF — produzível em 3-5 dias"
+      },
+      "moat": {
+        "score": 3,
+        "nota": "Zero moat técnico; qualquer consultor ou médico experiente pode criar conteúdo similar rapidamente"
+      },
+      "timing": {
+        "score": 3,
+        "nota": "IA não abre janela especial para este produto; a dor existe há décadas e não mudou com IA"
+      },
+      "score_ponderado": 5.45
+    },
+    "fermi": {
+      "n_clientes_br": 8000,
+      "ticket_mensal_brl": 197,
+      "conversao_esperada": 0.008,
+      "cenarios": {
+        "bull": {
+          "p": 0.2,
+          "mrr_ano1_brl": 7880
+        },
+        "base": {
+          "p": 0.5,
+          "mrr_ano1_brl": 2463
+        },
+        "bear": {
+          "p": 0.3,
+          "mrr_ano1_brl": 490
+        }
+      },
+      "expected_value_mrr_brl": 2954
+    },
+    "red_team": {
+      "risk_manager": "CAC pode ser proibitivo — médicos nesse momento de transição são difíceis de encontrar e segmentar em ads; sem canal orgânico validado, o custo de aquisição come toda a margem mesmo com produto de custo zero",
+      "cliente_cetico": "Por que eu pagaria R$197 por um ebook se posso ligar para 3 colegas que já passaram por isso e perguntar como fizeram? Ou contratar um contador/consultor que já conhece minha realidade?",
+      "fundador_senior": "Info-produtos de nicho profissional morrem quando o criador não é autoridade reconhecida no nicho — sem marca pessoal forte entre médicos gestores, conversão orgânica é praticamente zero e você vira refém de tráfego pago"
+    },
+    "veredito": "CAUTION",
+    "confianca_veredito_pct": 42,
+    "motivo_veredito": "Dor real com cliente rico justifica teste de baixo custo, mas nicho estreito com janela curta de compra, ausência de moat e dependência de autoridade pessoal no meio médico tornam o sucesso incerto — vale criar um MVP mínimo (1 ebook + 1 planilha) e validar com ads de R$500 antes de investir mais"
+  },
+  "spec": {
+    "name": "MedExpand",
+    "slug": "med-expand",
+    "pitch": "Expanda seu consultório com segurança: do solo ao primeiro sócio.",
+    "stack": [
+      "python",
+      "flask",
+      "sqlite",
+      "htmx"
+    ],
+    "core_features": [
+      {
+        "id": "auth",
+        "desc": "login com email+senha, hash bcrypt, perfil básico do consultório"
+      },
+      {
+        "id": "breakeven-calc",
+        "desc": "calculadora de break-even: insira salário do novo médico, custo fixo, ticket médio e veja em quantos atendimentos/mês ele se paga"
+      },
+      {
+        "id": "schedule-builder",
+        "desc": "montador de grade semanal: distribui horários entre 2 médicos otimizando cobertura M-F com regras de intervalo e cirurgia"
+      },
+      {
+        "id": "expansion-checklist",
+        "desc": "checklist interativo passo-a-passo da transição solo→equipe (jurídico, RH, agenda, financeiro) com progresso salvo"
+      },
+      {
+        "id": "revenue-dashboard",
+        "desc": "dashboard simples: meta mensal vs realizado, atendimentos por médico, projeção de ROI do associado"
+      }
+    ],
+    "db_tables": [
+      {
+        "name": "users",
+        "columns": "id PK, email UNIQUE, password_hash, clinic_name, created_at"
+      },
+      {
+        "name": "clinic_profile",
+        "columns": "id PK, user_id FK, avg_ticket DECIMAL, fixed_costs DECIMAL, new_doctor_salary DECIMAL, work_days TEXT, surgery_day TEXT"
+      },
+      {
+        "name": "schedule_slots",
+        "columns": "id PK, user_id FK, doctor_name, weekday INT, start_time TIME, end_time TIME, slot_type TEXT(clinic|surgery|off)"
+      },
+      {
+        "name": "checklist_items",
+        "columns": "id PK, user_id FK, category TEXT, item_text TEXT, is_done BOOLEAN, done_at TIMESTAMP"
+      },
+      {
+        "name": "monthly_records",
+        "columns": "id PK, user_id FK, month DATE, doctor_name, appointments INT, revenue DECIMAL"
+      }
+    ],
+    "routes": [
+      {
+        "path": "/",
+        "method": "GET",
+        "handler": "landing",
+        "desc": "landing page com pitch e CTA"
+      },
+      {
+        "path": "/register",
+        "method": "POST",
+        "handler": "register",
+        "desc": "cria conta"
+      },
+      {
+        "path": "/login",
+        "method": "POST",
+        "handler": "login",
+        "desc": "autentica e seta sessão"
+      },
+      {
+        "path": "/dashboard",
+        "method": "GET",
+        "handler": "dashboard",
+        "desc": "painel principal com resumo financeiro e progresso"
+      },
+      {
+        "path": "/breakeven",
+        "method": "GET",
+        "handler": "breakeven_form",
+        "desc": "formulário da calculadora de break-even"
+      },
+      {
+        "path": "/breakeven/calc",
+        "method": "POST",
+        "handler": "breakeven_calc",
+        "desc": "calcula e retorna resultado via HTMX partial"
+      },
+      {
+        "path": "/schedule",
+        "method": "GET",
+        "handler": "schedule_view",
+        "desc": "visualiza grade semanal dos médicos"
+      },
+      {
+        "path": "/schedule/slots",
+        "method": "POST",
+        "handler": "schedule_upsert",
+        "desc": "cria/edita slot de horário"
+      },
+      {
+        "path": "/checklist",
+        "method": "GET",
+        "handler": "checklist_view",
+        "desc": "exibe checklist de expansão com progresso"
+      },
+      {
+        "path": "/checklist/toggle",
+        "method": "POST",
+        "handler": "checklist_toggle",
+        "desc": "marca/desmarca item do checklist"
+      },
+      {
+        "path": "/records",
+        "method": "POST",
+        "handler": "records_save",
+        "desc": "salva atendimentos e receita mensal por médico"
+      },
+      {
+        "path": "/logout",
+        "method": "GET",
+        "handler": "logout",
+        "desc": "encerra sessão"
+      }
+    ],
+    "env_vars": [
+      "SECRET_KEY",
+      "DATABASE_URL"
+    ],
+    "pricing_plan": {
+      "free": "Calculadora de break-even ilimitada + checklist completo de expansão (14 dias)",
+      "pro": "Grade de horários, dashboard de ROI, histórico ilimitado, exportar PDF — R$47/mês"
+    }
+  },
+  "build_summary": "MVP **MedExpand** criado com 14 arquivos. O `app.py` (~310 linhas) contém toda a lógica Flask com init automático do SQLite, auth por sessão com hash werkzeug, e todas as 12 rotas da spec funcionando — dashboard com receita/ROI, calculadora break-even via htmx, grade semanal com CRUD de slots, checklist interativo com 14 itens pré-seed e toggle via htmx, e registro mensal de atendimentos. Templates usam Tailwind CDN + htmx para interações sem reload, com design escuro. O `landing.html` estático está pronto para deploy em Netlify/Vercel. Para rodar: `pip install -r requirements.txt && python app.py` e acessar `localhost:5000`.",
+  "validation": {
+    "ok": true,
+    "missing_files": [],
+    "py_files": [
+      "app.py"
+    ],
+    "html_files": [
+      "landing.html",
+      "templates\\base.html",
+      "templates\\index.html",
+      "templates\\dashboard.html",
+      "templates\\breakeven.html",
+      "templates\\schedule.html",
+      "templates\\checklist.html",
+      "templates\\partials\\breakeven_result.html",
+      "templates\\partials\\schedule_grid.html",
+      "templates\\partials\\checklist_list.html"
+    ],
+    "compile_errors": [],
+    "total_size_bytes": 66920,
+    "file_count": 15
+  }
+}
